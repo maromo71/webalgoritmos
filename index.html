@@ -1,252 +1,617 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portal institucional da disciplina de Algoritmos e Lógica de Programação com materiais e informações acadêmicas.">
-    <title>Portal Algoritmos - Fatec Mogi Mirim</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal oficial da disciplina Algoritmos e Lógica de Programação (IAL025) da Fatec Mogi Mirim 'Arthur de Azevedo' (Centro Paula Souza), ministrada pelo Prof. Me. Marcos Roberto de Moraes [Maromo].">
+  <title>Algoritmos e Lógica de Programação (IAL025) | Fatec Mogi Mirim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Roboto+Slab:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('ial025-theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        var savedFont = localStorage.getItem('ial025-font-size');
+        if (savedFont === 'sm' || savedFont === 'md' || savedFont === 'lg') {
+          document.documentElement.setAttribute('data-font-size', savedFont);
+        }
+      } catch (err) {
+        // Ignora indisponibilidade de localStorage em ambientes restritos
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header class="site-header">
-        <div class="container nav-bar">
-            <a href="#top" class="brand" aria-label="Portal Algoritmos - início">
-                <img src="img/fatec_mogi_mirim.png" alt="Logo Fatec Mogi Mirim"
-                    onerror="this.onerror=null;this.src='https://placehold.co/220x70/0f2b3c/ffffff?text=Fatec+Mogi+Mirim';">
-                <div>
-                    <span class="eyebrow">Fatec Mogi Mirim</span>
-                    <strong>Algoritmos e Lógica de Programação</strong>
-                </div>
-            </a>
+<body id="top">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-            <nav class="nav-links" aria-label="Navegação principal">
-                <a href="#fundamentos">Fundamentos</a>
-                <a href="#materiais">Materiais</a>
-                <a href="#informacoes">Informações</a>
-                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Alternar tema">
-                    <svg id="theme-toggle-dark-icon" class="icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                    <svg id="theme-toggle-light-icon" class="icon hidden" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </button>
-            </nav>
+  <!-- Barra Institucional & Acessibilidade -->
+  <div class="topbar" role="region" aria-label="Barra institucional e de acessibilidade">
+    <div class="container topbar-inner">
+      <p class="topbar-inst">
+        <span class="topbar-dot" aria-hidden="true"></span>
+        Centro Paula Souza &bull; Fatec Mogi Mirim &ldquo;Arthur de Azevedo&rdquo;
+      </p>
+      <div class="topbar-controls">
+        <div class="font-controls" role="group" aria-label="Tamanho da fonte">
+          <button type="button" class="a11y-btn" data-font-btn="sm" aria-label="Diminuir tamanho da fonte" aria-pressed="false">A-</button>
+          <button type="button" class="a11y-btn" data-font-btn="md" aria-label="Tamanho padrão da fonte" aria-pressed="true">A</button>
+          <button type="button" class="a11y-btn" data-font-btn="lg" aria-label="Aumentar tamanho da fonte" aria-pressed="false">A+</button>
         </div>
-    </header>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Alternar para modo escuro">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="theme-btn-label">Modo escuro</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
-    <main id="top" class="container">
-        <section class="hero">
-            <div class="hero-content">
-                <span class="pill">Disciplina IAL025</span>
-                <h1>Algoritmos e Lógica de Programação em uma experiência de aprendizagem mais moderna.</h1>
-                <p>Explore os fundamentos da construção de algoritmos, acesse materiais didáticos e acompanhe as informações acadêmicas da disciplina em um ambiente visual mais claro e profissional.</p>
-                <div class="hero-actions">
-                    <a href="#materiais" class="btn btn-primary">Acessar materiais</a>
-                    <a href="#informacoes" class="btn btn-secondary">Ver informações</a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-card">
-                        <strong>10</strong>
-                        <span>Materiais em destaque</span>
-                    </div>
-                    <div class="stat-card">
-                        <strong>4</strong>
-                        <span>Fundamentos básicos</span>
-                    </div>
-                    <div class="stat-card">
-                        <strong>80h</strong>
-                        <span>Carga horária</span>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-panel">
-                <div class="hero-panel-card">
-                    <h2>Resumo da disciplina</h2>
-                    <ul>
-                        <li>Objetivo: desenvolver soluções com raciocínio lógico e estruturas de controle.</li>
-                        <li>Metodologia: aulas e materiais organizados em etapas.</li>
-                        <li>Formato: teoria e prática com foco em aplicação.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+  <!-- Cabeçalho Sticky -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Início - Algoritmos e Lógica de Programação IAL025">
+        <span class="brand-logo-wrap">
+          <img src="img/fatec_mogi_mirim.png" alt="Logotipo Fatec Mogi Mirim - Centro Paula Souza" width="140" height="44">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Algoritmos e Lógica de Programação</span>
+          <span class="brand-subtitle">Disciplina IAL025 &bull; Prof. Maromo</span>
+        </span>
+      </a>
 
-        <section id="fundamentos" class="section-block">
-            <div class="section-heading">
-                <span class="pill pill-alt">Fundamentos</span>
-                <h2>Os pilares da construção de algoritmos</h2>
-                <p>Conheça os conceitos essenciais para estruturar soluções de forma lógica e eficiente.</p>
-            </div>
-            <div class="pillars-grid">
-                <article class="flip-card">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h3>Sequência</h3>
-                        </div>
-                        <div class="flip-card-back">
-                            <p>A execução de instruções passo a passo, em uma ordem lógica e predefinida.</p>
-                        </div>
-                    </div>
-                </article>
-                <article class="flip-card">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h3>Seleção</h3>
-                        </div>
-                        <div class="flip-card-back">
-                            <p>A capacidade de tomar decisões com base em condições lógicas.</p>
-                        </div>
-                    </div>
-                </article>
-                <article class="flip-card">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h3>Repetição</h3>
-                        </div>
-                        <div class="flip-card-back">
-                            <p>Executar um bloco de instruções diversas vezes enquanto uma condição for válida.</p>
-                        </div>
-                    </div>
-                </article>
-                <article class="flip-card">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <h3>Abstração</h3>
-                        </div>
-                        <div class="flip-card-back">
-                            <p>Simplificar a complexidade ao organizar soluções em subprogramas e rotinas.</p>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
 
-        <section id="materiais" class="section-block">
-            <div class="section-heading">
-                <span class="pill pill-alt">Materiais</span>
-                <h2>Conteúdo organizado por unidade</h2>
-                <p>Acesse rapidamente os materiais de apoio em formato digital.</p>
-            </div>
-            <div class="materials-grid">
-                <a href="https://maromo.my.canva.site/algo-001" target="_blank" class="material-card">
-                    <span class="material-number">01</span>
-                    <h3>Material 01</h3>
-                    <p>Preparação do ambiente: instalação e configuração de VS Code, Git e GitHub.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-002" target="_blank" class="material-card">
-                    <span class="material-number">02</span>
-                    <h3>Material 02</h3>
-                    <p>Introdução à programação: programas, linguagens, compiladores e máquinas virtuais.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-003" target="_blank" class="material-card">
-                    <span class="material-number">03</span>
-                    <h3>Material 03</h3>
-                    <p>Introdução à lógica de programação e representação de algoritmos.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-004" target="_blank" class="material-card">
-                    <span class="material-number">04</span>
-                    <h3>Material 04</h3>
-                    <p>Tipos de dados, constantes, variáveis e literais.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-005" target="_blank" class="material-card">
-                    <span class="material-number">05</span>
-                    <h3>Material 05</h3>
-                    <p>Operadores aritméticos, de atribuição, relacionais e lógicos.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-006" target="_blank" class="material-card">
-                    <span class="material-number">06</span>
-                    <h3>Material 06</h3>
-                    <p>Estruturas de controle: decisão e repetição.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-007" target="_blank" class="material-card">
-                    <span class="material-number">07</span>
-                    <h3>Material 07</h3>
-                    <p>Exercícios de revisão com foco em estruturas de controle.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-008" target="_blank" class="material-card">
-                    <span class="material-number">08</span>
-                    <h3>Material 08</h3>
-                    <p>Vetores e matrizes para armazenar e manipular conjuntos de dados.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-009" target="_blank" class="material-card">
-                    <span class="material-number">09</span>
-                    <h3>Material 09</h3>
-                    <p>Funções e modularidade para organizar soluções em blocos reutilizáveis.</p>
-                </a>
-                <a href="https://maromo.my.canva.site/algo-010" target="_blank" class="material-card">
-                    <span class="material-number">10</span>
-                    <h3>Material 10</h3>
-                    <p>Roteiro prático de uso do Git em laboratório e projetos.</p>
-                </a>
-            </div>
-        </section>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <ul id="nav-menu" class="nav-list">
+          <li><a href="#jornada">Jornada</a></li>
+          <li><a href="#aulas">Aulas e Slides</a></li>
+          <li><a href="#fundamentos">Fundamentos</a></li>
+          <li><a href="#ambiente">Ambiente</a></li>
+          <li><a href="#informacoes">Informações</a></li>
+          <li><a href="#docente">Docente</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-        <section id="informacoes" class="section-block">
-            <div class="section-heading">
-                <span class="pill pill-alt">Informações</span>
-                <h2>Dados acadêmicos da disciplina</h2>
-                <p>Entenda os objetivos, avaliação e referências da unidade.</p>
-            </div>
-
-            <div class="info-grid">
-                <article class="info-card">
-                    <h3>Objetivo</h3>
-                    <p>Desenvolver soluções com raciocínio lógico, algoritmos e estruturas básicas de programação.</p>
-                </article>
-                <article class="info-card">
-                    <h3>Carga horária</h3>
-                    <p>4 horas semanais, distribuídas em 2 horas teóricas e 2 horas práticas.</p>
-                </article>
-                <article class="info-card">
-                    <h3>Avaliação</h3>
-                    <p>Fórmula: P1 × 0,40 + PRJ × 0,20 + P2 × 0,40.</p>
-                </article>
-            </div>
-
-            <div class="accordion-stack">
-                <div class="accordion-item active">
-                    <h3 class="accordion-header">
-                        <button type="button" class="accordion-toggle">
-                            <span>Metodologia</span>
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                    </h3>
-                    <div class="accordion-content">
-                        <p>Planejamento, prática e acompanhamento de conteúdos fundamentais para o desenvolvimento de soluções algorítmicas.</p>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h3 class="accordion-header">
-                        <button type="button" class="accordion-toggle">
-                            <span>Referências bibliográficas</span>
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                    </h3>
-                    <div class="accordion-content">
-                        <ul>
-                            <li>FORBELLONE, A. L. V.; EBERSPÄCHER, H. F. Lógica de Programação.</li>
-                            <li>MANZANO, J. A. N. G.; OLIVEIRA, J. F. Algoritmos: Lógica para Desenvolvimento de Programação.</li>
-                            <li>ASCENCIO, A. F. G.; CAMPOS, E. A. V. Fundamentos da Programação de Computadores.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-content">
-            <p>© 2025 - Disciplina de Algoritmos e Lógica de Programação | Fatec Mogi Mirim “Arthur de Azevedo”</p>
-            <p>Desenvolvido por Prof. Mestre Marcos Roberto de Moraes [Maromo]</p>
+  <main id="conteudo-principal" tabindex="-1">
+    <!-- Hero Institucional + Blueprint -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-pill">IAL025 &bull; Período Noturno (18h50&ndash;22h00) &bull; 80 h/a</p>
+          <h1 id="hero-title">Algoritmos e Lógica de Programação</h1>
+          <p class="hero-lead">
+            Uma jornada estruturada do problema ao código confiável: comece pela lógica agnóstica com fluxogramas
+            <strong>ISO 5807</strong>, <strong>Portugol</strong> e <strong>Teste de Mesa</strong>, evolua para
+            <strong>Python 3.13/3.14</strong>, coleções e modularização, domine a recursividade e valide soluções
+            com depuração e testes automatizados em <code>pytest</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="#aulas" class="btn btn-primary">Acessar as 11 aulas (PDF)</a>
+            <a href="#jornada" class="btn btn-secondary">Ver trilha semestral</a>
+          </div>
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+        <div class="hero-blueprint" role="region" aria-label="Blueprint da progressão da disciplina">
+          <div class="blueprint-window">
+            <div class="blueprint-bar">
+              <div class="blueprint-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="blueprint-file">trilha_ial025.py &mdash; CPS / Fatec</span>
+            </div>
+            <div class="blueprint-body">
+              <p class="blueprint-comment"># Progressão oficial: ALGO_00 &rarr; ALGO_10</p>
+              <ol class="blueprint-steps">
+                <li>
+                  <span class="bp-code">ALGO_00</span>
+                  <span class="bp-label">Setup Python, VS Code, Git &amp; GitHub</span>
+                </li>
+                <li>
+                  <span class="bp-code">ALGO_01&ndash;02</span>
+                  <span class="bp-label">Lógica Agnóstica, ISO 5807 &amp; Teste de Mesa</span>
+                </li>
+                <li>
+                  <span class="bp-code">ALGO_03&ndash;06</span>
+                  <span class="bp-label">Python Imperativo, Decisão, Laços &amp; P1</span>
+                </li>
+                <li>
+                  <span class="bp-code">ALGO_07&ndash;09</span>
+                  <span class="bp-label">Coleções, Funções, Type Hints &amp; Recursão</span>
+                </li>
+                <li>
+                  <span class="bp-code">ALGO_10</span>
+                  <span class="bp-label">Debugger, <code>try/except</code>, <code>pytest</code> &amp; P2</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="hero-stats" aria-label="Indicadores da disciplina">
+            <div class="stat-card">
+              <strong class="stat-value">11 Módulos</strong>
+              <span class="stat-label">ALGO_00 ao ALGO_10</span>
+            </div>
+            <div class="stat-card">
+              <strong class="stat-value">20 Noites / 80 h/a</strong>
+              <span class="stat-label">4 h/a por encontro</span>
+            </div>
+            <div class="stat-card">
+              <strong class="stat-value">Python 3.13/3.14</strong>
+              <span class="stat-label">CPython + PEP 8</span>
+            </div>
+            <div class="stat-card">
+              <strong class="stat-value">300+ Slides</strong>
+              <span class="stat-label">PDFs e práticas guiadas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 1: Jornada Semestral em 5 Blocos -->
+    <section id="jornada" class="section section-alt" aria-labelledby="jornada-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Trilha Semestral</p>
+          <h2 id="jornada-title">Jornada em 5 Blocos Progressivos</h2>
+          <p class="section-desc">
+            Selecione qualquer bloco abaixo para filtrar automaticamente o acervo de aulas e navegar até os materiais correspondentes.
+          </p>
+        </div>
+
+        <div class="journey-grid">
+          <button type="button" class="journey-card" data-jump-block="bloco-1">
+            <span class="journey-badge">Bloco I &bull; Preparação</span>
+            <h3>Setup Profissional</h3>
+            <p class="journey-meta">ALGO_00 &middot; Noite 01 &middot; 4 h/a</p>
+            <p class="journey-text">Configuração de Python 3.13/3.14, VS Code, Git e GitHub no laboratório com boas práticas.</p>
+            <span class="journey-cta">Filtrar Bloco I &rarr;</span>
+          </button>
+
+          <button type="button" class="journey-card" data-jump-block="bloco-2">
+            <span class="journey-badge">Bloco II &bull; Agnósticos</span>
+            <h3>Pensamento &amp; Lógica</h3>
+            <p class="journey-meta">ALGO_01&ndash;02 &middot; Noites 02&ndash;04 &middot; 12 h/a</p>
+            <p class="journey-text">Lógica proposicional, 4 Pilares, Narrativa, Fluxograma ISO 5807, Portugol e Teste de Mesa.</p>
+            <span class="journey-cta">Filtrar Bloco II &rarr;</span>
+          </button>
+
+          <button type="button" class="journey-card" data-jump-block="bloco-3">
+            <span class="journey-badge">Bloco III &bull; Python Imperativo</span>
+            <h3>Estruturas Fundamentais</h3>
+            <p class="journey-meta">ALGO_03&ndash;06 &middot; Noites 05&ndash;11 &middot; 28 h/a</p>
+            <p class="journey-text">Tipos, E/S, Operadores, Decisão (<code>if</code>/<code>match</code>), Laços (<code>for</code>/<code>while</code>), AC1 e Prova P1.</p>
+            <span class="journey-cta">Filtrar Bloco III &rarr;</span>
+          </button>
+
+          <button type="button" class="journey-card" data-jump-block="bloco-4">
+            <span class="journey-badge">Bloco IV &bull; Estruturas &amp; Funções</span>
+            <h3>Coleções &amp; Recursão</h3>
+            <p class="journey-meta">ALGO_07&ndash;09 &middot; Noites 12&ndash;17 &middot; 24 h/a</p>
+            <p class="journey-text"><code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code>, Matrizes 2D, Funções Puras, Type Hints, Módulos, Recursão e AC2.</p>
+            <span class="journey-cta">Filtrar Bloco IV &rarr;</span>
+          </button>
+
+          <button type="button" class="journey-card" data-jump-block="bloco-5">
+            <span class="journey-badge">Bloco V &bull; Confiabilidade</span>
+            <h3>Engenharia &amp; Testes</h3>
+            <p class="journey-meta">ALGO_10 &middot; Noites 18&ndash;20 &middot; 12 h/a</p>
+            <p class="journey-text">VS Code Debugger, <code>try/except</code>, <code>pytest</code>, Projeto Integrador e Prova P2.</p>
+            <span class="journey-cta">Filtrar Bloco V &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 2: Acervo Completo de Aulas (ALGO_00 a ALGO_10) -->
+    <section id="aulas" class="section" aria-labelledby="aulas-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Acervo Oficial</p>
+          <h2 id="aulas-title" tabindex="-1">Aulas, Slides e Ementas (ALGO_00 a ALGO_10)</h2>
+          <p class="section-desc">
+            Consulte a ementa completa de cada encontro ou abra diretamente o arquivo PDF com os slides da aula.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-group" role="group" aria-label="Filtrar aulas por bloco">
+            <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos (11)</button>
+            <button type="button" class="filter-btn" data-filter="bloco-1" aria-pressed="false">Bloco I</button>
+            <button type="button" class="filter-btn" data-filter="bloco-2" aria-pressed="false">Bloco II</button>
+            <button type="button" class="filter-btn" data-filter="bloco-3" aria-pressed="false">Bloco III</button>
+            <button type="button" class="filter-btn" data-filter="bloco-4" aria-pressed="false">Bloco IV</button>
+            <button type="button" class="filter-btn" data-filter="bloco-5" aria-pressed="false">Bloco V</button>
+          </div>
+
+          <div class="search-box">
+            <label for="aula-search" class="sr-only">Buscar módulos por código, título ou assunto</label>
+            <input type="search" id="aula-search" placeholder="Buscar tema, comando ou código (ex.: pytest, ISO, AC1)..." autocomplete="off">
+            <button type="button" id="clear-search" class="clear-search-btn" hidden aria-label="Limpar busca">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="catalog-status" class="catalog-status" aria-live="polite">Exibindo 11 de 11 módulos.</p>
+
+        <div id="modules-grid" class="modules-grid"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>Nenhum módulo encontrado</h3>
+          <p>Não encontramos aulas correspondentes ao filtro ou termo pesquisado.</p>
+          <button type="button" id="reset-filters" class="btn btn-secondary">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 3: Fundamentos (4 Pilares + Teorema de Böhm-Jacopini) -->
+    <section id="fundamentos" class="section section-alt" aria-labelledby="fundamentos-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Base Conceitual</p>
+          <h2 id="fundamentos-title">Pilares do Pensamento Computacional &amp; Programação Estruturada</h2>
+          <p class="section-desc">
+            Antes de escrever sintaxe, construímos o raciocínio que sustenta qualquer linguagem de programação.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-num">01</span>
+              <span class="pillar-bridge">Ponte &rarr; ALGO_08</span>
+            </div>
+            <h3>Decomposição</h3>
+            <p>Dividir um problema complexo em subproblemas menores, independentes e gerenciáveis, preparando o caminho para funções puras e módulos.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-num">02</span>
+              <span class="pillar-bridge">Ponte &rarr; ALGO_06</span>
+            </div>
+            <h3>Reconhecimento de Padrões</h3>
+            <p>Identificar regularidades, repetições e comportamentos semelhantes entre dados e processos para generalizar soluções com laços.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-num">03</span>
+              <span class="pillar-bridge">Ponte &rarr; ALGO_03/07</span>
+            </div>
+            <h3>Abstração</h3>
+            <p>Filtrar detalhes irrelevantes e reter apenas as informações essenciais do domínio, modelando variáveis, tipos e coleções adequadas.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-num">04</span>
+              <span class="pillar-bridge">Ponte &rarr; ALGO_01</span>
+            </div>
+            <h3>Pensamento Algorítmico</h3>
+            <p>Construir uma sequência finita, determinística e inequívoca de passos (Modelo IPO) para transformar entradas em saídas corretas.</p>
+          </article>
+        </div>
+
+        <div class="theorem-banner" role="region" aria-label="Teorema de Böhm-Jacopini">
+          <div class="theorem-content">
+            <span class="theorem-tag">Teorema de Böhm-Jacopini (Programação Estruturada)</span>
+            <h3>Todo algoritmo computável pode ser escrito com apenas três estruturas</h3>
+            <p>
+              Qualquer fluxo lógico, por mais sofisticado que seja, reduz-se à combinação disciplinada de
+              <strong>Sequência</strong>, <strong>Decisão</strong> e <strong>Repetição</strong> &mdash; eliminando saltos arbitrários e garantindo clareza.
+            </p>
+          </div>
+          <ul class="theorem-chips" aria-label="Três estruturas fundamentais">
+            <li>1. Sequência</li>
+            <li>2. Decisão</li>
+            <li>3. Repetição</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: Ambiente Oficial & Ritmo Noturno -->
+    <section id="ambiente" class="section" aria-labelledby="ambiente-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Ferramentas &amp; Rotina</p>
+          <h2 id="ambiente-title">Stack Oficial &amp; Ritmo Noturno</h2>
+          <p class="section-desc">
+            Ambiente padronizado nos laboratórios da Fatec Mogi Mirim e hábitos recomendados para consolidar o aprendizado.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card">
+            <span class="stack-tag">Runtime</span>
+            <h3>Python 3.13 / 3.14</h3>
+            <p>Implementação oficial CPython (Bytecode + PVM) configurada no PATH do sistema, com suporte completo a tipagem moderna.</p>
+          </article>
+
+          <article class="stack-card">
+            <span class="stack-tag">Editor &amp; Qualidade</span>
+            <h3>VS Code + Pylance + Ruff</h3>
+            <p>Extensão oficial Python, análise estática com Pylance e formatação/linting automático com Ruff seguindo a PEP 8.</p>
+          </article>
+
+          <article class="stack-card">
+            <span class="stack-tag">Versionamento</span>
+            <h3>Git &amp; GitHub</h3>
+            <p>Uso de <code>git config --local</code> e <code>.gitignore</code> nos laboratórios compartilhados, com logout seguro obrigatório às 22h00.</p>
+          </article>
+
+          <article class="stack-card">
+            <span class="stack-tag">Confiabilidade</span>
+            <h3>Depuração &amp; pytest</h3>
+            <p>Inspeção passo a passo no VS Code Debugger (Breakpoints, Watch, Call Stack) e verificação automatizada com <code>pytest</code>.</p>
+          </article>
+        </div>
+
+        <div class="rhythm-grid">
+          <div class="rhythm-panel">
+            <h3>Grade do Ritmo Noturno (4 h/a)</h3>
+            <dl class="schedule-list">
+              <div class="schedule-row">
+                <dt>18h50 &ndash; 19h35</dt>
+                <dd>1ª Aula &mdash; Exposição conceitual e contextualização</dd>
+              </div>
+              <div class="schedule-row">
+                <dt>19h35 &ndash; 20h20</dt>
+                <dd>2ª Aula &mdash; Demonstração guiada e exemplos práticos</dd>
+              </div>
+              <div class="schedule-row is-break">
+                <dt>20h20 &ndash; 20h30</dt>
+                <dd>Intervalo</dd>
+              </div>
+              <div class="schedule-row">
+                <dt>20h30 &ndash; 22h00</dt>
+                <dd>3ª e 4ª Aulas &mdash; Laboratório, oficinas e resolução de problemas</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="golden-rule" role="region" aria-label="Regra de ouro de estudo">
+            <span class="golden-badge">Regra de Ouro</span>
+            <h3>25 minutos de prática focada, 3&times; por semana</h3>
+            <p>
+              Programar é uma habilidade motora e cognitiva. Sessões curtas e frequentes fora do horário de aula,
+              testando hipóteses no VS Code e executando Testes de Mesa, superam maratonas esporádicas na véspera da prova.
+            </p>
+            <ul class="golden-checklist">
+              <li>Reescreva os exemplos sem copiar e colar</li>
+              <li>Provoque erros de propósito para ler o Traceback</li>
+              <li>Sempre faça logout do GitHub e navegador às 22h00 no Lab</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 5: Informações Acadêmicas, Avaliação & Referências -->
+    <section id="informacoes" class="section section-alt" aria-labelledby="informacoes-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Plano de Ensino</p>
+          <h2 id="informacoes-title">Dados Acadêmicos, Avaliação &amp; Referências</h2>
+          <p class="section-desc">
+            Critérios de aprovação, organização da carga horária e documentação oficial da disciplina IAL025.
+          </p>
+        </div>
+
+        <div class="info-summary-grid">
+          <article class="info-card">
+            <h3>Objetivo da Disciplina</h3>
+            <p>
+              Desenvolver o raciocínio lógico e a capacidade de abstração para projetar, representar, implementar,
+              depurar e testar algoritmos estruturados em Python com clareza e rigor técnico.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Carga Horária</h3>
+            <p class="info-highlight">80 h/a</p>
+            <p>20 noites letivas &times; 4 horas-aula semanais no período noturno, equilibrando teoria agnóstica e prática em laboratório.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Fórmula de Avaliação</h3>
+            <p class="info-formula"><code>Média = P1 &times; 0,40 + PRJ &times; 0,20 + P2 &times; 0,40</code></p>
+            <p>Composição apoiada pelas Atividades Avaliativas Contínuas (<strong>AC1</strong> e <strong>AC2</strong>) e oficinas práticas em sala.</p>
+          </article>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-metodologia" id="btn-acc-metodologia">
+                <span>Metodologia de Ensino</span>
+                <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="acc-metodologia" class="accordion-panel" role="region" aria-labelledby="btn-acc-metodologia" hidden>
+              <p>
+                A disciplina adota transição progressiva: iniciamos sem dependência de sintaxe (Lógica Proposicional,
+                Descrição Narrativa, Fluxogramas ISO 5807, Portugol e Teste de Mesa) para consolidar o modelo mental.
+                Na sequência, cada conceito é implementado em Python 3.13/3.14 no VS Code com resolução guiada,
+                estudos de caso reais (Holerite, IRPF, Frota de Caminhões, Fábrica Têxtil, Elevador Interdimensional)
+                e práticas de engenharia (Debugger, tratamento de exceções e <code>pytest</code>).
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-cronograma" id="btn-acc-cronograma">
+                <span>Cronograma de Avaliações e Marcos</span>
+                <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="acc-cronograma" class="accordion-panel" role="region" aria-labelledby="btn-acc-cronograma" hidden>
+              <ul>
+                <li><strong>AC1 (Atividade Avaliativa 1):</strong> Noite 08 &mdash; consolidando operadores e decisão condicional (<code>ALGO_05</code>).</li>
+                <li><strong>Prova P1:</strong> Noite 10 &mdash; lógica agnóstica, tipos, operadores, decisão e laços <code>for</code> (<code>ALGO_01</code> a <code>ALGO_06</code>).</li>
+                <li><strong>AC2 (Atividade Avaliativa 2):</strong> Noite 15 &mdash; coleções, matrizes, funções e modularização (<code>ALGO_07</code> e <code>ALGO_08</code>).</li>
+                <li><strong>Projeto Integrador (PRJ):</strong> Noite 19 &mdash; entrega e validação com <code>pytest</code> (<code>ALGO_10</code>).</li>
+                <li><strong>Prova P2:</strong> Noite 20 &mdash; coleções, funções, recursividade, depuração e testes (<code>ALGO_07</code> a <code>ALGO_10</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-seguranca" id="btn-acc-seguranca">
+                <span>Protocolo de Segurança no Laboratório Compartilhado</span>
+                <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="acc-seguranca" class="accordion-panel" role="region" aria-labelledby="btn-acc-seguranca" hidden>
+              <ul>
+                <li>Organize seus projetos na pasta local padronizada (<code>C:\dev</code>) durante a aula.</li>
+                <li>Use sempre <code>git config --local</code> (nunca <code>--global</code>) para nome e e-mail em máquinas compartilhadas.</li>
+                <li>Inclua <code>.gitignore</code> adequado para não versionar caches (<code>__pycache__/</code>, <code>.pytest_cache/</code>) ou arquivos temporários.</li>
+                <li><strong>Às 22h00:</strong> faça <code>git push</code>, encerre sessões do GitHub/VS Code/navegador e remova credenciais temporárias do Gerenciador de Credenciais do Windows.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-referencias" id="btn-acc-referencias">
+                <span>Referências Bibliográficas &amp; Documentação</span>
+                <svg class="acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </h3>
+            <div id="acc-referencias" class="accordion-panel" role="region" aria-labelledby="btn-acc-referencias" hidden>
+              <ul>
+                <li><strong>FORBELLONE, A. L. V.; EBERSPÄCHER, H. F.</strong> <em>Lógica de Programação: a construção de algoritmos e estruturas de dados</em>. Pearson.</li>
+                <li><strong>MANZANO, J. A. N. G.; OLIVEIRA, J. F.</strong> <em>Algoritmos: lógica para desenvolvimento de programação de computadores</em>. Érica.</li>
+                <li><strong>ASCENCIO, A. F. G.; CAMPOS, E. A. V.</strong> <em>Fundamentos da Programação de Computadores</em>. Pearson.</li>
+                <li><strong>PYTHON SOFTWARE FOUNDATION.</strong> <em>Documentação Oficial Python 3.13 / 3.14 &amp; PEP 8 (Style Guide for Python Code)</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 6: Docente -->
+    <section id="docente" class="section" aria-labelledby="docente-title">
+      <div class="container">
+        <div class="faculty-card">
+          <div class="faculty-badge" aria-hidden="true">MRM</div>
+          <div class="faculty-body">
+            <p class="section-eyebrow">Docente Responsável</p>
+            <h2 id="docente-title">Prof. Me. Marcos Roberto de Moraes [Maromo]</h2>
+            <p>
+              Professor da <strong>Fatec Mogi Mirim &ldquo;Arthur de Azevedo&rdquo;</strong> (Centro Paula Souza).
+              A proposta didática de IAL025 une rigor conceitual na lógica de programação à prática profissional em Python,
+              capacitando estudantes do período noturno a raciocinar com precisão antes de codificar e a validar cada solução
+              com clareza, legibilidade e testes automatizados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Institucional -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">Centro Paula Souza &bull; Fatec Mogi Mirim &ldquo;Arthur de Azevedo&rdquo;</p>
+        <p class="footer-sub">Disciplina: Algoritmos e Lógica de Programação (IAL025) &bull; Prof. Me. Marcos Roberto de Moraes [Maromo]</p>
+      </div>
+      <div class="footer-meta">
+        <a href="#top" class="back-to-top">Voltar ao topo &uarr;</a>
+        <p class="copyright">&copy; 2026 Fatec Mogi Mirim &bull; Centro Paula Souza</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Nativo de Ementa -->
+  <dialog id="ementa-dialog" class="ementa-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-surface">
+      <header class="dialog-header">
+        <div>
+          <p id="dialog-meta" class="dialog-meta"></p>
+          <h2 id="dialog-title">Ementa do módulo</h2>
+        </div>
+        <button type="button" id="dialog-close" class="dialog-close" aria-label="Fechar janela de ementa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <p id="dialog-summary" class="dialog-summary"></p>
+
+        <section class="dialog-section" aria-labelledby="dialog-obj-heading">
+          <h3 id="dialog-obj-heading">Objetivos de Aprendizagem</h3>
+          <ul id="dialog-objectives" class="dialog-list"></ul>
+        </section>
+
+        <section class="dialog-section" aria-labelledby="dialog-topics-heading">
+          <h3 id="dialog-topics-heading">Tópicos Detalhados</h3>
+          <ul id="dialog-topics" class="dialog-list"></ul>
+        </section>
+
+        <section class="dialog-section" aria-labelledby="dialog-labs-heading">
+          <h3 id="dialog-labs-heading">Práticas e Estudos de Caso</h3>
+          <ul id="dialog-labs" class="dialog-list"></ul>
+        </section>
+      </div>
+
+      <footer class="dialog-footer">
+        <a id="dialog-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir PDF da aula</a>
+        <button type="button" id="dialog-close-footer" class="btn btn-secondary">Fechar</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
